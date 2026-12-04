@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h2 class="logo">Hack-able?</h2>
+        <p class="side-heading">MENU</p>
+
+        <nav>
+          <a href="#home" class="nav-link active" id="1">⌂ Home</a>
+          <a href="#scan" class="nav-link" id="2">⌕ New Scan</a>
+          <a href="#result" class="nav-link" id="3">▦ Results</a>
+        </nav>
+
+        <p class="side-heading">LEARN ABOUT XSS</p>
+        <nav>
+          <a href="#XSS" class="nav-link" id="4">XSS</a>
+          <a href="#types" class="nav-link" id="5">Types of XSS</a>
+          <a href="#prevention" class="nav-link" id="6">Prevention</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <p>Safe Mode Enabled</p>
+          <small>For authorized website reviews only.</small>
+        </div>
+      </aside>
+      <main class="main" id="home">
+        <header class="topbar">
+          <h1>Website Security Scanner</h1>
+          <span class="status">● Ready to scan</span>
+        </header>
+        <section class="home" id="home">
+          <p>
+            Hack-able? is a web application designed to help you assess the
+            security of your own websites. Please ensure you have the proper
+            authorization before scanning any website.
+          </p>
+          <br />
+          <h2 style="margin-bottom: 15px">How to use Hack-able?</h2>
+          <p id="howToUse">
+            <li>
+              Enter a website url which you own or have permission to scan.
+            </li>
+            <br />
+            <li>Then click the scan button and see the result.</li>
+          </p>
+          <h2 style="margin-bottom: 15px; margin-top: 15px">Advantages</h2>
+          <ul>
+            <li>Quickly identify potential vulnerabilities.</li>
+            <br />
+            <li>Easy to use interface for scanning websites.</li>
+            <br />
+            <li>Helps improve website security by highlighting issues.</li>
+            <br />
+          </ul>
+          <button id="home_scan" id="2">⌕ New Scan</button>
+        </section>
+        <section class="scan hidden" id="scan">
+          <h2>Scan the website is hackable?</h2>
+          <div class="input-container">
+            <p>Enter a url to understand if it is hack-able or not?</p>
+            <input id="url" placeholder="Enter a  URL" />
+            <button onclick="scan()">Scan</button>
+            <p>EX: example.com</p>
+          </div>
+          <div class="msg">Scan your website to find the vulnerabilities.</div>
+        </section>
+
+        <section class="result-page hidden" id="result">
+          <h1>Scan Results</h1>
+
+          <div class="result-summary">
+            <div class="pageanalysed">Page analysed</div>
+
+            <div class="no_of_findings">No. of findings</div>
+
+            <div class="highrisk">High</div>
+
+            <div class="lowrisk">Low</div>
+          </div>
+
+          <div class="output"></div>
+
+          <div class="findingmsg"></div>
+        </section>
+
+        <section class="xss hidden" id="XSS">
+          <h1>What is XSS?</h1>
+          <p>
+            Cross-Site Scripting (XSS) is a type of security vulnerability that
+            allows attackers to inject malicious scripts into web pages viewed
+            by other users. These scripts can be used to steal sensitive
+            information, manipulate website content, or perform actions on
+            behalf of the user without their consent.
+          </p>
+          <h3>How it happens</h3>
+          <p>
+            XSS vulnerabilities typically occur when a web application does not
+            properly validate or sanitize user input, allowing attackers to
+            inject malicious code into the website's output. When other users
+            visit the affected page, the injected script is executed in their
+            browsers, leading to potential security breaches.
+          </p>
+        </section>
+
+        <section class="types hidden" id="types">
+          <h1>Types of XSS</h1>
+          <ul>
+            <li>
+              <strong>Stored XSS:</strong> The malicious script is permanently
+              stored on the target server, such as in a database or forum post.
+              When users access the affected page, the script is served to them.
+            </li>
+            <br />
+            <li>
+              <strong>Reflected XSS:</strong> The malicious script is reflected
+              off a web server, typically through a URL or form input. When
+              users click on a crafted link, the script is executed in their
+              browsers.
+            </li>
+            <br />
+            <li>
+              <strong>DOM-based XSS:</strong> The vulnerability exists in the
+              client-side code (JavaScript) rather than the server-side code.
+              The script manipulates the Document Object Model (DOM) of the
+              page, leading to unintended behavior.
+            </li>
+            <li>
+              <strong>Self-XSS:</strong> This type of XSS occurs when users are
+              tricked into executing malicious scripts in their own browsers,
+              often through social engineering techniques.
+            </li>
+            <li>
+              <strong>Mutated XSS:</strong> This type of XSS occurs when the
+              browser modifies the injected script in a way that allows it to
+              bypass security filters, leading to unexpected execution.
+            </li>
+          </ul>
+        </section>
+
+        <section class="prevention hidden" id="prevention">
+          <h1>Prevention of XSS</h1>
+          <ul>
+            <li>
+              <strong>Input Validation:</strong> Validate and sanitize all user
+              inputs to ensure they do not contain malicious code.
+            </li>
+            <br />
+            <li>
+              <strong>Output Encoding:</strong> Encode data before rendering it
+              in the browser to prevent scripts from being executed.
+            </li>
+            <br />
+            <li>
+              <strong>Content Security Policy (CSP):</strong> Implement a CSP to
+              restrict the sources from which scripts can be loaded, reducing
+              the risk of XSS attacks.
+            </li>
+            <br />
+            <li>
+              <strong>Regular Security Audits:</strong> Conduct regular security
+              assessments and code reviews to identify and fix vulnerabilities.
+            </li>
+          </ul>
+        </section>
+
+        <footer>
+          <p>Only scan websites you own or have permission to assess.</p>
+        </footer>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
